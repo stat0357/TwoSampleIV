@@ -10,4 +10,4 @@ The application demonstrates the use of `tsiv()` and `tsiv_sum()` to estimate th
 
 The Stata datasets are taken directly from the original replication archive and used without further modification.
 
-The application provides examples of one-step, two-step efficient IV, and continuously updated estimation, together with weak-instrument diagnostics and Anderson–Rubin confidence sets.
+The application provides examples of one-step, two-step efficient IV, and continuously updated estimation, together with weak-instrument diagnostics and Anderson–Rubin and CLR (optional) confidence sets.

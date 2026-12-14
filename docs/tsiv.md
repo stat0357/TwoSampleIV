@@ -1,40 +1,64 @@
-# `tsiv()` — individual-level two-sample IV
+# `tsiv()` — two-sample IV estimation from individual-level data
+
+`tsiv()` estimates a two-sample instrumental-variables model from independent outcome and exposure samples. It reports TS2SLS estimates, first-stage diagnostics, and (where applicable) efficient two-step estimation, Hansen overidentification tests, AR confidence sets, optional CUE, and optional CLR confidence sets.
 
 ## Usage
 
 ```r
 tsiv(dfY, dfX, Y, X, exog, inst, Vhety_str, Vhetx_str,
-     full=TRUE, CUE=FALSE, homosk=FALSE, alpha=0.05)
+     full = TRUE, CUE = FALSE, homosk = FALSE, alpha = 0.05,
+     CLR = FALSE, clr_grid_points = 2001L,
+     clr_tau_interp_tol = 0.01, clr_tau_max_points = 401L,
+     alpha_F = 0.05, alpha_CS = NULL, tau_F = 0.10)
 ```
 
-`dfY` and `dfX` are outcome and exposure data frames. `Y` is the outcome column name; `X` is a character vector of endogenous exposure names. `inst` is a character vector of excluded instrument names and `exog` is a character vector of exogenous control names (`""` for none). All instruments and controls must exist in both samples.
+## Arguments
 
-`Vhety_str` and `Vhetx_str` are character strings containing covariance-matrix expressions evaluated after the reduced-form `lmY` and first-stage `lmX` regressions are fitted. The exposure covariance argument is spelled `Vhetx_str` (lowercase `x`). `homosk=TRUE` instead uses conventional `vcov()` matrices. `full=FALSE` estimates endogenous-variable coefficients from excluded-instrument coefficients; `full=TRUE` additionally includes the intercept and controls. `CUE=TRUE` requests the continuously updated estimator and, with one endogenous variable, the Anderson–Rubin confidence set. `alpha` sets its significance level.
+| Argument | Meaning |
+|---|---|
+| `dfY`, `dfX` | Outcome and exposure sample data frames. |
+| `Y` | Outcome variable name (character string). |
+| `X` | Character vector of endogenous regressor names. |
+| `exog` | Exogenous control names; use `""` if none. |
+| `inst` | Character vector of excluded instrument names. |
+| `Vhety_str`, `Vhetx_str` | R expressions as strings for coefficient covariance matrices, evaluated in the function (for example, `"sandwich::vcovHC(lmY, type='HC1')"`). |
+| `full` | Use the full specification for point estimation (default `TRUE`). |
+| `CUE` | Request continuously updated estimation (default `FALSE`). |
+| `homosk` | Use homoskedastic OLS covariance estimates (default `FALSE`). Does **not** impose equal instrument moments across samples. |
+| `alpha` | Legacy significance level for confidence sets; overridden by `alpha_CS` when supplied. |
+| `CLR` | Compute CLR confidence sets when eligible (default `FALSE`). |
+| `clr_grid_points` | Number of transformed full-line beta-grid points for CLR inversion (default 2001). |
+| `clr_tau_interp_tol` | Target absolute interpolation error for the simulated conditional critical-value grid (default 0.01). |
+| `clr_tau_max_points` | Maximum conditional critical-value grid points (default 401). |
+| `alpha_F` | Significance level for the generalized effective-F critical value (default 0.05). |
+| `alpha_CS` | Significance level shared by AR and CLR sets; defaults to `alpha` (normally 0.05). |
+| `tau_F` | Tolerance parameter for the generalized effective-F critical value (default 0.10). Not the CLR rank-statistic grid. |
 
 ## Example
 
 ```r
-library(sandwich)
-library(geigen)
-
-res <- tsiv(
-  dfY, dfX, Y="outcome", X="schooling",
-  exog=c("age", "year"), inst=c("z1", "z2"),
-  Vhety_str='vcovCL(lmY, cluster=dfY$state, type="HC1", cadjust=TRUE)',
-  Vhetx_str='vcovCL(lmX, cluster=dfX$state, type="HC1", cadjust=TRUE)',
-  full=FALSE, CUE=TRUE
-)
-summary(res)
-summary(res, method="two_step")
-coef(res, method="ts2sls")
+library(TwoSampleIV)
+# install.packages("sandwich")
+fit <- tsiv(dfY, dfX,
+            Y = "y", X = "x", exog = "",
+            inst = c("z1", "z2"),
+            Vhety_str = "sandwich::vcovHC(lmY, type='HC1')",
+            Vhetx_str = "sandwich::vcovHC(lmX, type='HC1')",
+            CLR = TRUE, alpha_F = 0.05,
+            alpha_CS = 0.05, tau_F = 0.10)
+summary(fit)
+fit$ar_confint
+fit$clr_confint
 ```
 
-The data-frame and variable names are placeholders. Cluster vectors must align with the observations used by the regressions.
+The example assumes `dfY` and `dfX` are already defined and contain the named variables.
 
-## Returned object
+## Returned results
 
-The result is a `tsiv` list with `sample`, `ts2sls`, `two_step`, `hansen`, and, when available, `first_stage`, `cue`, `cue_hansen`, and `ar_confint`. `summary(res)` prints all available methods. For `tsiv()`, the first estimator is labelled **TS2SLS**. Four-decimal printing does not round stored estimates.
+The function returns an object of class `tsiv`. Depending on identification and options, components include `sample`, `first_stage`, `ts2sls`, `two_step`, `hansen`, `cue`, `cue_hansen`, `ar_confint`, and `clr_confint`. The effective-F output includes its critical value and the selected `alpha_F` and `tau_F` when applicable. Use `summary(fit)` to display results.
 
-The first-stage diagnostics include conventional F and, for non-homoskedastic covariance specifications, robust F and generalized effective F diagnostics. These are implemented only for one endogenous regressor. The AR confidence set is also limited to one endogenous regressor and requires `CUE=TRUE`.
+For a single endogenous variable, AR confidence sets are computed regardless of `CUE`. CLR is available with at least two instruments and `CLR=TRUE`; for one instrument, CLR equals AR and is not separately reported. Exactly identified specifications omit unnecessary two-step, CUE, and overidentification calculations.
 
-Coefficient p-values use large-sample normal z-tests. Hansen J inference is meaningful as an overidentification test only with more excluded instruments than endogenous regressors. The validity of heteroskedasticity- or cluster-robust inference depends on the covariance estimator and sampling assumptions. Covariance expressions are evaluated as R code; use trusted inputs only.
+## Numerical and statistical notes
+
+CLR inversion uses 2001 transformed full-line beta-grid points by default and an adaptively refined grid for conditional critical values. Analytical limiting statistics determine the status of unbounded tails. Finite grids can miss narrow confidence-set components. The package does not implement the homogeneity-restricted Inoue–Solon benchmark TSCLR method. See the R help page `?tsiv` for package reference documentation.

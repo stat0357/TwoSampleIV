@@ -1,4 +1,15 @@
-\name{Fcalc}\alias{Fcalc}\title{First-stage diagnostic statistics}
-\usage{Fcalc(pix, Vhomy, Vhomx, Vhetx, kz)}
-\arguments{\item{pix}{Selected first-stage coefficients.}\item{Vhomy}{Conventional reduced-form covariance matrix.}\item{Vhomx}{Conventional first-stage covariance matrix.}\item{Vhetx}{Alternative first-stage covariance matrix.}\item{kz}{Number of instruments.}}
-\description{Compute conventional and robust first-stage diagnostics for a single endogenous variable.}\value{A data frame of diagnostic statistics.}
+\name{Fcalc}
+\alias{Fcalc}
+\title{First-stage F and generalised effective F diagnostics}
+\usage{Fcalc(pix, Vhomy, Vhomx, Vhetx, kz, homosk = FALSE,
+ alpha_F = 0.05, tau_F = 0.10)}
+\arguments{
+\item{pix}{First-stage coefficient matrix.}
+\item{Vhomy,Vhomx,Vhetx}{Covariance matrices for the reduced form and first stage.}
+\item{kz}{Number of excluded instruments.}
+\item{homosk}{If TRUE, report only the conventional F statistic.}
+\item{alpha_F}{Significance level for effective-F critical value.}
+\item{tau_F}{Tolerance parameter for effective-F critical value.}
+}
+\description{Computes first-stage diagnostics for one endogenous variable.}
+\value{A data frame of F statistics and, when applicable, critical value and settings.}
