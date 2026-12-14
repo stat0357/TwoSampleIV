@@ -25,17 +25,15 @@ if (!requireNamespace("TwoSampleIV", quietly = TRUE)) {
 # Load package
 library(TwoSampleIV)
 
+dfY <- read_dta("NAES data.dta")
 
 Y <- "dem_all"
-
 X <- "schooling"
-
 inst <- c("csl_16","csl_g17")
 exog <- grep("yearat14_|surveyyear_|state_|trend_", names(dfY), value =TRUE)
 
 
 Vhety_str = 'vcovCL(lmY,cluster=dfY$state,type="HC1",cadjust=TRUE)'
-
 Vhetx_str = 'vcovCL(lmX,cluster=dfX$state,type="HC1",cadjust=TRUE)'
 
 pred = c(inst,exog)
@@ -45,7 +43,6 @@ formulaY <- as.formula(paste(Y, "~", paste(pred, collapse = " + ")))
 formulaX <- as.formula(paste("cbind(",paste(X, collapse = ", "),
                              ") ~ ", paste(pred, collapse = " + "), sep = ""))
 
-dfY <- read_dta("NAES data.dta")
 
 lmY <- lm(formulaY, data = dfY)
 piy <- as.matrix(lmY$coefficients)
@@ -69,7 +66,7 @@ rm(dfX)
 
 results <- tsiv_sum(piy, Vhomy, Vhety, pix, Vhomx, Vhetx,
                     exog, inst, full=FALSE, CUE=TRUE,
-                    nY=nY, nX=nX, dependent=Y,
+                    nY=nY, nX=nX, dependent=Y,CLR=TRUE,
                     vcov_info=list(
                       outcome='Cluster-robust variance estimate (clustered by state)',
                       exposure='Cluster-robust variance estimate (clustered by state)'))
