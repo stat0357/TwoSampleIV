@@ -661,7 +661,7 @@ summary.tsiv <- function(object, method = c("all", "ts2sls", "two_step", "cue"),
   for (nm in names(vals)) {
     if (is.numeric(vals[[nm]])) {
       vals[[nm]] <- ifelse(is.na(vals[[nm]]), "NA",
-                           sprintf("%.4f", vals[[nm]]))
+                           sprintf(if (nm %in% c("alpha_F", "tau_F")) "%.2f" else "%.4f", vals[[nm]]))
     }
   }
   if (stars) {
