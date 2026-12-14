@@ -1,31 +1,41 @@
 # TwoSampleIV
 
-An R package for two-sample instrumental variables estimation from individual-level data (`tsiv()`) or regression summary statistics (`tsiv_sum()`).
+Two-sample instrumental variables estimation and weak-instrument inference in R.
 
-## Install from GitHub
 
-After uploading this package to a GitHub repository:
+## Installation
 
 ```r
-install.packages("devtools")
-devtools::install_github("stat0357/TwoSampleIV")
+install.packages("geigen")
+install.packages("sandwich")
+install.packages("remotes")
+remotes::install_github("stat0357/TwoSampleIV")
+```
+
+## Main functions
+
+- `tsiv()` — estimation from two separate data frames.
+- `tsiv_sum()` — estimation from reduced-form/first-stage summary statistics.
+
+```r
 library(TwoSampleIV)
+# Example with two instruments, independent samples, and robust HC1 covariances:
+#
+# result <- tsiv(dfY, dfX, Y="y", X="x", exog="",
+#                inst=c("z1", "z2"),
+#                Vhety_str="sandwich::vcovHC(lmY, type='HC1')",
+#                Vhetx_str="sandwich::vcovHC(lmX, type='HC1')",
+#                CLR=TRUE, alpha_F=0.05, alpha_CS=0.05, tau_F=0.10)
+# summary(result)
 ```
 
-The package depends on `geigen`, also install `sandwich`.
+`CLR=FALSE` by default. The AR confidence set is reported for a single endogenous variable. CLR confidence sets are available for one endogenous variable with at least two instruments. `homosk=TRUE` uses separate homoskedastic OLS covariance matrices; it **does not** impose homogeneity across samples. Exactly identified specifications omit redundant two-step/CUE/overidentification output.
 
-## Documentation
+## Numerical method
 
-- [tsiv()](docs/tsiv.md)
-- [tsiv_sum()](docs/tsiv_sum.md)
+The CLR confidence set uses 2001 points over a transformed real line, with analytical limiting-statistic checks for unbounded tails. Conditional CLR critical values use an adaptively refined tau grid and the chi-square(1) strong-identification limit. Numerical inversion may miss narrow components; validate with denser grids when results are close to critical boundaries.
 
-## Example summary
 
-```r
-summary(results1)                       # All available estimators
-summary(results1, method = "two_step")
-summary(results1, method = "cue")       # If CUE=TRUE
-coef(results1, method = "ts2sls")
-```
+## Citation
 
-The summary-statistics function labels the first estimator *One-step*, whereas the individual-data function labels it *TS2SLS*. First-stage F diagnostics and Anderson–Rubin confidence sets are implemented for one endogenous regressor.
+Kasenally, F., R. Guan and F. Windmeijer,  "Two-Sample IV: Efficient Two-Step Estimation and Tests for Overidentification and Weak-Instruments", https://arxiv.org/abs/2606.20240

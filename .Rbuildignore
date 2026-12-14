@@ -1,4 +1,3 @@
-^LICENSE\.md$
-^docs$
-^.*\.Rproj$
-^\.Rproj\.user$
+^\.github$
+^README\.md$
+^examples$
