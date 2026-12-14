@@ -25,8 +25,8 @@ if (!requireNamespace("TwoSampleIV", quietly = TRUE)) {
 # Load package
 library(TwoSampleIV)
 
-
-
+dfY <- read_dta("NAES data.dta")
+dfX <- read_dta("ACS data.dta")
 
 Y1 <- "dem_all"
 Y2 <- "presdem_intend_all"
@@ -36,10 +36,6 @@ X <- "schooling"
 
 inst <- c("csl_16","csl_g17")
 exog <- grep("yearat14_|surveyyear_|state_|trend_", names(dfY), value =TRUE)
-
-dfY <- read_dta("NAES data.dta")
-
-dfX <- read_dta("ACS data.dta")
 
 Vhety_str = 'vcovCL(lmY,cluster=dfY$state,type="HC1",cadjust=TRUE)'
 
