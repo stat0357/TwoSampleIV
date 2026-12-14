@@ -8,7 +8,7 @@ Authors@R: c(
     person("Fatima", "Kasenally",
            role = "aut"),
     person("Ruoxi", "Guan",
-           role = "aut")
+           role = "aut"))
 Description: Two-sample instrumental variables estimation using separate outcome and exposure samples. Provides one-step and efficient two-step estimation, optional continuously updated estimation, Anderson-Rubin confidence sets, optional conditional likelihood ratio confidence sets, and first-stage diagnostics including a generalised effective F statistic. The conditional likelihood ratio inversion uses a transformed 2001-point parameter grid and an adaptive grid of conditional critical values.
 License: MIT + file LICENSE
 Encoding: UTF-8
