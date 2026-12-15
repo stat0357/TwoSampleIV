@@ -7,7 +7,7 @@ Two-sample instrumental variables estimation and weak-instrument inference in R.
 ## Installation
 
 ```r
-install.packahes("sandwich")
+install.packages("sandwich")
 install.packages("geigen")
 install.packages("pak")
 pak::pak("stat0357/TwoSampleIV")
