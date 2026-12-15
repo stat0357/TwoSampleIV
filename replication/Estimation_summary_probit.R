@@ -16,10 +16,7 @@ invisible(lapply(packages[1:3], library, character.only = TRUE))
 
 # Install TwoSampleIV if needed
 if (!requireNamespace("TwoSampleIV", quietly = TRUE)) {
-  suppressMessages(
-    pak::pkg_install("stat0357/TwoSampleIV",
-                     ask = FALSE)
-  )
+  pak::pak("stat0357/TwoSampleIV")
 }
 
 # Load package
