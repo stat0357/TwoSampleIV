@@ -13,7 +13,8 @@ Fcalc <- function(pix,Vhomy,Vhomx,Vhetx,kz,homosk=FALSE,
   .tsiv_validate_probability(tau_F, "tau_F")
 
   F <- as.numeric(crossprod(pix, solve(Vhomx, pix)) / kz)
-  if (isTRUE(homosk)) return(data.frame(F_stat = F))
+  # Compute the generalized effective F also under homoskedasticity.
+  # In that case Vhetx equals Vhomx; the same formula applies.
 
 
   F <- t(pix)%*%solve(Vhomx)%*%pix/kz
@@ -555,10 +556,10 @@ tsiv <- function(dfY,dfX,Y,X,exog,inst,Vhety_str="vcov(lmY)",Vhetx_str="vcov(lmX
     grepl("^(stats::)?vcov\\(", compact)
 }
 
-# Under homoskedasticity, display only the conventional first-stage F.
+# Retain all first-stage diagnostics, including generalized effective F,
+# irrespective of whether the supplied covariance matrices are homoskedastic.
 .tsiv_first_stage <- function(dat, homosk_covariance = FALSE) {
-  if (is.null(dat) || !isTRUE(homosk_covariance)) return(dat)
-  dat[, intersect(names(dat), "F_stat"), drop = FALSE]
+  dat
 }
 
 # Describe the covariance estimators actually used in the two samples.
