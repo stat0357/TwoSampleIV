@@ -32,8 +32,7 @@ library(TwoSampleIV)
 
 # Example with two instruments, independent samples, homoskedastic covariances:
 # result <- tsiv(dfY, dfX, Y="y", X="x", exog="",
-#                inst=c("z1", "z2"),
-#                CLR=TRUE, alpha_F=0.05, alpha_CS=0.05, tau_F=0.10)
+#                inst=c("z1", "z2"))
 # summary(result)
 
 ```
