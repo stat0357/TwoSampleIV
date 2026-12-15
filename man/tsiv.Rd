@@ -2,10 +2,10 @@
 \alias{tsiv}
 \title{Two-sample instrumental variables estimation}
 \usage{tsiv(dfY, dfX, Y, X, exog, inst, Vhety_str = "vcov(lmY)", Vhetx_str = "vcov(lmX)",
-  full = TRUE, CUE = FALSE, alpha = 0.05,
+  full = TRUE, CUE = FALSE,
   CLR = FALSE, clr_grid_points = 2001L,
   clr_tau_interp_tol = 0.01, clr_tau_max_points = 401L,
-  alpha_F = 0.05, alpha_CS = NULL, tau_F = 0.10)}
+  alpha_F = 0.05, alpha_CS = 0.05, tau_F = 0.10)}
 \arguments{
 \item{dfY,dfX}{Outcome and exposure sample data frames.}
 \item{Y,X}{Outcome variable name and vector of endogenous variable names.}
@@ -13,7 +13,6 @@
 \item{Vhety_str,Vhetx_str}{R expressions, evaluated inside the function, for the coefficient covariance matrices; e.g. \code{\"sandwich::vcovHC(lmY, type='HC1')\"}.}
 \item{full}{Whether to use the full specification for point estimation.}
 \item{CUE}{Whether to compute the continuously updated estimator.}
-\item{alpha}{Legacy confidence-set significance level, overridden by \code{alpha_CS}.}
 \item{CLR}{If TRUE, calculate CLR confidence sets for one endogenous variable and at least two instruments.}
 \item{clr_grid_points}{Number of transformed full-line parameter grid points (default 2001).}
 \item{clr_tau_interp_tol}{Maximum targeted interpolation error for simulated CLR critical values.}

@@ -376,12 +376,11 @@ tsest <- function(piy,Vhomy,Vhety,pix,Vhomx,Vhetx,indX) {
 }
 
 #' @export
-tsiv <- function(dfY,dfX,Y,X,exog,inst,Vhety_str="vcov(lmY)",Vhetx_str="vcov(lmX)",full=TRUE,CUE=FALSE,alpha=0.05, CLR=FALSE,
+tsiv <- function(dfY,dfX,Y,X,exog,inst,Vhety_str="vcov(lmY)",Vhetx_str="vcov(lmX)",full=TRUE,CUE=FALSE,CLR=FALSE,
                  clr_grid_points=2001L,
                  clr_tau_interp_tol=0.01,clr_tau_max_points=401L,
-                 alpha_F=0.05, alpha_CS=NULL, tau_F=0.10) {
+                 alpha_F=0.05, alpha_CS=0.05, tau_F=0.10) {
 
-  if (is.null(alpha_CS)) alpha_CS <- alpha
   .tsiv_validate_probability(alpha_CS, "alpha_CS")
   .tsiv_validate_probability(alpha_F, "alpha_F")
   .tsiv_validate_probability(tau_F, "tau_F")
@@ -776,15 +775,14 @@ print.summary.tsiv.all <- function(x, digits=4L,
 #' @export
 tsiv_sum <- function(piy, Vhomy, Vhety, pix, Vhomx, Vhetx,
                      exog, inst, full = TRUE, CUE = FALSE,
-                     alpha = 0.05, CLR = FALSE,
+                     CLR = FALSE,
                      nY = NA_integer_, nX = NA_integer_,
                      dependent = 'Not supplied',
                      vcov_info = NULL,
                      clr_grid_points = 2001L,
                      clr_tau_interp_tol = 0.01,
                      clr_tau_max_points = 401L,
-                     alpha_F = 0.05, alpha_CS = NULL, tau_F = 0.10) {
-  if (is.null(alpha_CS)) alpha_CS <- alpha
+                     alpha_F = 0.05, alpha_CS = 0.05, tau_F = 0.10) {
   .tsiv_validate_probability(alpha_CS, "alpha_CS")
   .tsiv_validate_probability(alpha_F, "alpha_F")
   .tsiv_validate_probability(tau_F, "tau_F")
@@ -815,8 +813,6 @@ tsiv_sum <- function(piy, Vhomy, Vhety, pix, Vhomx, Vhetx,
   if (length(exog) == 1L && identical(exog, '')) exog <- character(0)
   if (length(exog) && !all(exog %in% names(piy)))
     stop('All exog names must occur in piy.')
-  if (!is.numeric(alpha) || length(alpha) != 1L || alpha <= 0 || alpha >= 1)
-    stop('alpha must be between 0 and 1.')
   validate_cov <- function(V, size, label) {
     V <- as.matrix(V)
     if (!is.numeric(V) || !identical(dim(V), c(size, size)))

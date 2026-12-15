@@ -6,13 +6,13 @@
 
 ```r
 tsiv_sum(piy, Vhomy, Vhety, pix, Vhomx, Vhetx,
-         exog, inst, full = TRUE, CUE = FALSE,  alpha = 0.05, CLR = FALSE,
+         exog, inst, full = TRUE, CUE = FALSE,  CLR = FALSE,
          nY = NA_integer_, nX = NA_integer_,
          dependent = "Not supplied", vcov_info = NULL,
          clr_grid_points = 2001L,
          clr_tau_interp_tol = 0.01,
          clr_tau_max_points = 401L,
-         alpha_F = 0.05, alpha_CS = NULL, tau_F = 0.10)
+         alpha_F = 0.05, alpha_CS = 0.05, tau_F = 0.10)
 ```
 
 ## Arguments
@@ -27,8 +27,6 @@ tsiv_sum(piy, Vhomy, Vhety, pix, Vhomx, Vhetx,
 | `inst` | Names of excluded instruments, present in `names(piy)`. |
 | `full` | Use the full specification for point estimation (default `TRUE`). |
 | `CUE` | Request continuously updated estimation (default `FALSE`). |
-| `homosk` | Use the supplied homoskedastic covariance matrices (default `FALSE`). |
-| `alpha` | Legacy confidence-set significance level; overridden by `alpha_CS`. |
 | `CLR` | Compute CLR confidence sets where applicable (default `FALSE`). |
 | `nY`, `nX` | Optional sample sizes for reporting. |
 | `dependent` | Optional outcome variable label. |
@@ -37,7 +35,7 @@ tsiv_sum(piy, Vhomy, Vhety, pix, Vhomx, Vhetx,
 | `clr_tau_interp_tol` | Target conditional critical-value interpolation error (default 0.01). |
 | `clr_tau_max_points` | Maximum conditional critical-value grid points (default 401). |
 | `alpha_F` | Effective-F significance level (default 0.05). |
-| `alpha_CS` | AR and CLR confidence-set significance level; defaults to `alpha` (normally 0.05). |
+| `alpha_CS` | AR and CLR confidence-set significance level; defaults to 0.05. |
 | `tau_F` | Generalized effective-F tolerance parameter (default 0.10). |
 
 ## Example
@@ -68,7 +66,7 @@ Returns an object of class `tsiv` with applicable components such as `ts2sls`, `
 
 For one endogenous variable, AR confidence sets are reported regardless of CUE. CLR sets require at least two instruments and `CLR=TRUE`. Exactly identified models omit redundant two-step, CUE, and overidentification results.
 
-The `, ` option uses the supplied homoskedastic matrices; it does not impose equality of regressor moments across samples. CLR inversion uses a transformed full-line beta grid with analytical tail classification and may miss narrow components. See `?tsiv_sum` for the formal R help page.
+Matching supplied homoskedastic and selected covariance matrices are identified automatically; this does not impose equality of regressor moments across samples. CLR inversion uses a transformed full-line beta grid with analytical tail classification and may miss narrow components. See `?tsiv_sum` for the formal R help page.
 
 
 ## Summaries

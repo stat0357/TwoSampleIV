@@ -5,11 +5,12 @@
 ## Usage
 
 ```r
-tsiv(dfY, dfX, Y, X, exog, inst, Vhety_str, Vhetx_str,
+tsiv(dfY, dfX, Y, X, exog, inst, Vhety_str = "vcov(lmY)",
+     Vhetx_str = "vcov(lmX)",
      full = TRUE, CUE = FALSE,  alpha = 0.05,
      CLR = FALSE, clr_grid_points = 2001L,
      clr_tau_interp_tol = 0.01, clr_tau_max_points = 401L,
-     alpha_F = 0.05, alpha_CS = NULL, tau_F = 0.10)
+     alpha_F = 0.05, alpha_CS = 0.05, tau_F = 0.10)
 ```
 
 ## Arguments
@@ -21,17 +22,15 @@ tsiv(dfY, dfX, Y, X, exog, inst, Vhety_str, Vhetx_str,
 | `X` | Character vector of endogenous regressor names. |
 | `exog` | Exogenous control names; use `""` if none. |
 | `inst` | Character vector of excluded instrument names. |
-| `Vhety_str`, `Vhetx_str` | R expressions as strings for coefficient covariance matrices, evaluated in the function (for example, `"sandwich::vcovHC(lmY, type='HC1')"`). |
+| `Vhety_str`, `Vhetx_str` | R expressions as strings for coefficient covariance matrices; default to homoskedastic `vcov(lmY)` and `vcov(lmX)` (for example, `"sandwich::vcovHC(lmY, type='HC1')"`). |
 | `full` | Use the full specification for point estimation (default `TRUE`). |
 | `CUE` | Request continuously updated estimation (default `FALSE`). |
-| `homosk` | Use homoskedastic OLS covariance estimates (default `FALSE`). Does **not** impose equal instrument moments across samples. |
-| `alpha` | Legacy significance level for confidence sets; overridden by `alpha_CS` when supplied. |
 | `CLR` | Compute CLR confidence sets when eligible (default `FALSE`). |
 | `clr_grid_points` | Number of transformed full-line beta-grid points for CLR inversion (default 2001). |
 | `clr_tau_interp_tol` | Target absolute interpolation error for the simulated conditional critical-value grid (default 0.01). |
 | `clr_tau_max_points` | Maximum conditional critical-value grid points (default 401). |
 | `alpha_F` | Significance level for the generalized effective-F critical value (default 0.05). |
-| `alpha_CS` | Significance level shared by AR and CLR sets; defaults to `alpha` (normally 0.05). |
+| `alpha_CS` | Significance level shared by AR and CLR sets; defaults to 0.05. |
 | `tau_F` | Tolerance parameter for the generalized effective-F critical value (default 0.10). Not the CLR rank-statistic grid. |
 
 ## Example
