@@ -1,3 +1,10 @@
 library(TwoSampleIV)
-stopifnot(is.function(tsiv), is.function(tsiv_sum))
-stopifnot("all" %in% eval(formals(getS3method("summary", "tsiv"))$method))
+stopifnot(is.function(tsiv), is.function(tsiv_sum), is.function(clr_confset))
+set.seed(12)
+n <- 160
+z <- rnorm(n)
+dy <- data.frame(y = 0.6*z + rnorm(n), z=z)
+dx <- data.frame(x = 0.8*z + rnorm(n), z=z)
+a <- tsiv(dy, dx, "y", "x", "", "z", CLR=FALSE)
+stopifnot(inherits(a,"tsiv"), !is.null(a$ar_confint), is.null(a$clr_confint))
+stopifnot(!is.null(a$first_stage$F_stat))

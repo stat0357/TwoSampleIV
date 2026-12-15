@@ -6,7 +6,7 @@
 
 ```r
 tsiv(dfY, dfX, Y, X, exog, inst, Vhety_str, Vhetx_str,
-     full = TRUE, CUE = FALSE, homosk = FALSE, alpha = 0.05,
+     full = TRUE, CUE = FALSE,  alpha = 0.05,
      CLR = FALSE, clr_grid_points = 2001L,
      clr_tau_interp_tol = 0.01, clr_tau_max_points = 401L,
      alpha_F = 0.05, alpha_CS = NULL, tau_F = 0.10)
@@ -62,3 +62,8 @@ For a single endogenous variable, AR confidence sets are computed regardless of 
 ## Numerical and statistical notes
 
 CLR inversion uses 2001 transformed full-line beta-grid points by default and an adaptively refined grid for conditional critical values. Analytical limiting statistics determine the status of unbounded tails. Finite grids can miss narrow confidence-set components. The package does not implement the homogeneity-restricted Inoue–Solon benchmark TSCLR method. See the R help page `?tsiv` for package reference documentation.
+
+
+## Summaries
+
+Use `summary(result)` for the combined output (Hansen J is shown after two-step/CUE, not immediately after TS2SLS). Use `summary(result, method = "ts2sls")` for standalone TS2SLS/one-step results including Hansen J; `method = "two_step"` and `method = "cue"` select the other estimators when available.

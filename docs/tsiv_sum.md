@@ -6,8 +6,7 @@
 
 ```r
 tsiv_sum(piy, Vhomy, Vhety, pix, Vhomx, Vhetx,
-         exog, inst, full = TRUE, CUE = FALSE,
-         homosk = FALSE, alpha = 0.05, CLR = FALSE,
+         exog, inst, full = TRUE, CUE = FALSE,  alpha = 0.05, CLR = FALSE,
          nY = NA_integer_, nX = NA_integer_,
          dependent = "Not supplied", vcov_info = NULL,
          clr_grid_points = 2001L,
@@ -69,4 +68,9 @@ Returns an object of class `tsiv` with applicable components such as `ts2sls`, `
 
 For one endogenous variable, AR confidence sets are reported regardless of CUE. CLR sets require at least two instruments and `CLR=TRUE`. Exactly identified models omit redundant two-step, CUE, and overidentification results.
 
-The `homosk=TRUE` option uses the supplied homoskedastic matrices; it does not impose equality of regressor moments across samples. CLR inversion uses a transformed full-line beta grid with analytical tail classification and may miss narrow components. See `?tsiv_sum` for the formal R help page.
+The `, ` option uses the supplied homoskedastic matrices; it does not impose equality of regressor moments across samples. CLR inversion uses a transformed full-line beta grid with analytical tail classification and may miss narrow components. See `?tsiv_sum` for the formal R help page.
+
+
+## Summaries
+
+Use `summary(result)` for the combined output (Hansen J is shown after two-step/CUE, not immediately after TS2SLS). Use `summary(result, method = "ts2sls")` for standalone TS2SLS/one-step results including Hansen J; `method = "two_step"` and `method = "cue"` select the other estimators when available.

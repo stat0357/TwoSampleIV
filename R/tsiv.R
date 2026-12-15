@@ -376,7 +376,7 @@ tsest <- function(piy,Vhomy,Vhety,pix,Vhomx,Vhetx,indX) {
 }
 
 #' @export
-tsiv <- function(dfY,dfX,Y,X,exog,inst,Vhety_str,Vhetx_str,full=TRUE,CUE=FALSE,homosk=FALSE,alpha=0.05, CLR=FALSE,
+tsiv <- function(dfY,dfX,Y,X,exog,inst,Vhety_str="vcov(lmY)",Vhetx_str="vcov(lmX)",full=TRUE,CUE=FALSE,alpha=0.05, CLR=FALSE,
                  clr_grid_points=2001L,
                  clr_tau_interp_tol=0.01,clr_tau_max_points=401L,
                  alpha_F=0.05, alpha_CS=NULL, tau_F=0.10) {
@@ -408,11 +408,7 @@ tsiv <- function(dfY,dfX,Y,X,exog,inst,Vhety_str,Vhetx_str,full=TRUE,CUE=FALSE,h
   lmY <- lm(formulaY, data = dfY)
   piy <- lmY$coefficients
   Vhomy <- vcov(lmY)
-  if (homosk==TRUE) {
-    Vhety = Vhomy
-  } else {
-    Vhety <- eval(parse(text=Vhety_str))
-  }
+  Vhety <- eval(parse(text=Vhety_str))
 
   nY <- nobs(lmY)
 
@@ -420,11 +416,7 @@ tsiv <- function(dfY,dfX,Y,X,exog,inst,Vhety_str,Vhetx_str,full=TRUE,CUE=FALSE,h
   pix <- as.matrix(lmX$coefficients)
   colnames(pix) = X
   Vhomx <- vcov(lmX)
-  if (homosk==TRUE) {
-    Vhetx = Vhomx
-  } else {
-    Vhetx <- eval(parse(text=Vhetx_str))
-  }
+  Vhetx <- eval(parse(text=Vhetx_str))
 
   nX <- nobs(lmX)
   resdat <- data.frame(
@@ -464,7 +456,9 @@ tsiv <- function(dfY,dfX,Y,X,exog,inst,Vhety_str,Vhetx_str,full=TRUE,CUE=FALSE,h
 
     if (length(X)<2) {
       resF <- Fcalc(pixsel,Vhomysel,Vhomxsel,Vhetxsel,
-                    nrow(pixsel),homosk=homosk,
+                    nrow(pixsel),
+                    homosk=isTRUE(all.equal(unname(as.matrix(Vhety)), unname(as.matrix(Vhomy)), tolerance=1e-12)) &&
+                           isTRUE(all.equal(unname(as.matrix(Vhetx)), unname(as.matrix(Vhomx)), tolerance=1e-12)),
                     alpha_F=alpha_F,tau_F=tau_F)
       ar_only <- .tsiv_ar_confset(piysel,pixsel,Vhetysel,Vhetxsel,alpha_CS)
       if (isTRUE(CLR) && nrow(pixsel)>=2L)
@@ -547,11 +541,11 @@ tsiv <- function(dfY,dfX,Y,X,exog,inst,Vhety_str,Vhetx_str,full=TRUE,CUE=FALSE,h
   attr(output, "alpha") <- alpha_CS
   attr(output, "alpha_F") <- alpha_F
   attr(output, "tau_F") <- tau_F
-  attr(output, "homosk_covariance") <- isTRUE(homosk) || (
-    .tsiv_is_vcov(Vhety_str) && .tsiv_is_vcov(Vhetx_str))
+  attr(output, "homosk_covariance") <- isTRUE(all.equal(unname(as.matrix(Vhety)), unname(as.matrix(Vhomy)), tolerance=1e-12)) &&
+    isTRUE(all.equal(unname(as.matrix(Vhetx)), unname(as.matrix(Vhomx)), tolerance=1e-12))
   attr(output, "vcov_info") <- list(
-    outcome = .tsiv_vcov_label(Vhety_str, homosk),
-    exposure = .tsiv_vcov_label(Vhetx_str, homosk))
+    outcome = .tsiv_vcov_label(Vhety_str),
+    exposure = .tsiv_vcov_label(Vhetx_str))
   return(output)
 }
 
@@ -569,8 +563,7 @@ tsiv <- function(dfY,dfX,Y,X,exog,inst,Vhety_str,Vhetx_str,full=TRUE,CUE=FALSE,h
 }
 
 # Describe the covariance estimators actually used in the two samples.
-.tsiv_vcov_label <- function(expr, homosk = FALSE) {
-  if (isTRUE(homosk)) return("Variance estimate valid under homoskedasticity")
+.tsiv_vcov_label <- function(expr) {
   expr <- paste(expr, collapse = "")
   compact <- gsub("[[:space:]]+", "", expr)
   if (grepl("^(stats::)?vcov\\(", compact) || compact %in% c("vcov", "Vhomy", "Vhomx"))
@@ -750,7 +743,7 @@ print.summary.tsiv.all <- function(x, digits=4L,
     cat("\n", switch(m, ts2sls=if (isTRUE(x$from_summary_stats)) "One-step" else "TS2SLS", two_step="Two-step efficient IV",
                        cue="CUE"), " coefficients:\n", sep="")
     .tsiv_print_numeric(tab$coefficients, stars=signif.stars)
-    if (!is.null(tab$hansen)) {
+    if (m != "ts2sls" && !is.null(tab$hansen)) {
       cat("\nOveridentification test (Hansen J):\n")
       .tsiv_print_hansen(tab$hansen)
     }
@@ -783,7 +776,7 @@ print.summary.tsiv.all <- function(x, digits=4L,
 #' @export
 tsiv_sum <- function(piy, Vhomy, Vhety, pix, Vhomx, Vhetx,
                      exog, inst, full = TRUE, CUE = FALSE,
-                     homosk = FALSE, alpha = 0.05, CLR = FALSE,
+                     alpha = 0.05, CLR = FALSE,
                      nY = NA_integer_, nX = NA_integer_,
                      dependent = 'Not supplied',
                      vcov_info = NULL,
@@ -836,10 +829,6 @@ tsiv_sum <- function(piy, Vhomy, Vhety, pix, Vhomx, Vhetx,
   Vhetx <- validate_cov(Vhetx, ncoef * k_x, 'Vhetx')
   if (!is.logical(CLR) || length(CLR)!=1L || is.na(CLR))
     stop("CLR must be TRUE or FALSE.")
-  if (isTRUE(homosk)) {
-    Vhety <- Vhomy
-    Vhetx <- Vhomx
-  }
   is_hom_y <- isTRUE(all.equal(unname(Vhety), unname(Vhomy), tolerance = 1e-12))
   is_hom_x <- isTRUE(all.equal(unname(Vhetx), unname(Vhomx), tolerance = 1e-12))
   homosk_covariance <- is_hom_y && is_hom_x
