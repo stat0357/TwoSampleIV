@@ -56,4 +56,4 @@ The CLR confidence set uses 2001 points over a transformed real line, with analy
 
 ## Citation
 
-Kasenally, F., R. Guan and F. Windmeijer,  "Two-Sample IV: Efficient Two-Step Estimation and Tests for Overidentification and Weak-Instruments", https://arxiv.org/abs/2606.20240
+Kasenally, F., R. Guan and F. Windmeijer,  "Two-Sample IV: Efficient Two-Step Estimation and Tests for Overidentification and Weak Instruments", https://arxiv.org/abs/2606.20240
