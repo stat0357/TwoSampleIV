@@ -37,7 +37,7 @@ library(TwoSampleIV)
 
 ```
 
-`CLR=FALSE` by default. The AR confidence set is reported for a single endogenous variable. CLR confidence sets are available for one endogenous variable with at least two instruments. The default covariance specifications are homoskedastic OLS covariance matrices; they **do not** impose homogeneity across samples. Exactly identified specifications omit redundant two-step/CUE/overidentification output.
+`CLR=FALSE` by default. The AR confidence set is reported for a single endogenous variable. CLR confidence sets are available for one endogenous variable with at least two instruments. The default covariance specifications are homoskedastic OLS covariance matrices; they do not impose homogeneity across samples. Exactly identified specifications omit redundant two-step/CUE/overidentification output.
 
 The default covariance estimates are `vcov(lmY)` and `vcov(lmX)`. To use robust covariance matrices, pass expressions through `Vhety_str` and `Vhetx_str`.
 In `summary(result)`, Hansen J is displayed with two-step/CUE results; request `summary(result, method = "ts2sls")` to see it with TS2SLS alone.
