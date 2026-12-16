@@ -11,7 +11,8 @@ install.packages("pak")
 pak::pak("stat0357/TwoSampleIV")
 ```
 
-This installs `TwoSampleIV` from the `stat0357/TwoSampleIV` GitHub repository, including required dependencies.
+This installs `TwoSampleIV` from the `stat0357/TwoSampleIV` GitHub repository, including required dependencies. Please note that Rtools is needed for this to work.
+Alternatively, download `tsiv.R` form the `R` folder, and include it in your R script with `source("tsiv.R")`.
 
 ## Main functions
 
