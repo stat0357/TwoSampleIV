@@ -45,6 +45,8 @@ Set `CUE=TRUE` for the CUE estimator and associated Hansen J.
 The default covariance estimates are `vcov(lmY)` and `vcov(lmX)`. To use robust covariance matrices, pass expressions through `Vhety_str` and `Vhetx_str`. 
 For individual estimator results request for example `summary(result, method = "ts2sls")` to see those for TS2SLS alone.
 
+The `replication` folder contains the R-scripts and data files for the 
+
 
 ## Numerical method
 
