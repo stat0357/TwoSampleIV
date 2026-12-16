@@ -25,7 +25,7 @@ library(TwoSampleIV)
 #                inst=c("z1", "z2"),
 #                Vhety_str="sandwich::vcovHC(lmY, type='HC1')",
 #                Vhetx_str="sandwich::vcovHC(lmX, type='HC1')",
-#                CLR=TRUE, alpha_F=0.05, alpha_CS=0.05, tau_F=0.10)
+#                CLR=TRUE, alpha_CS=0.05, alpha_F=0.05, tau_F=0.10)
 # summary(result)
 
 # Example with two instruments, independent samples, homoskedastic covariances:
