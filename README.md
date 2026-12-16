@@ -38,7 +38,7 @@ library(TwoSampleIV)
 ```
 
 Default estimators are the two-sample two stage least squares (one-step) and two-step generalized minimum distance estimators. Default overidentification test statistic is Hansen J-test, and the Anderson-Rubin confidence set using an exact method is reported for a single endogenous variable.
-Set `CUE=TRUE` for the CUE estimator and associated Hansen J.
+Set `CUE=TRUE` for the CUE estimator and associated Hansen J test statistic.
 
 `CLR=FALSE` by default. CLR confidence sets are available for one endogenous variable with at least two instruments. The default covariance specifications are homoskedastic OLS covariance matrices; they do not impose homogeneity across samples. Exactly identified specifications omit redundant two-step/CUE/overidentification output.
 
