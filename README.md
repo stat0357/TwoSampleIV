@@ -2,8 +2,6 @@
 
 Two-sample instrumental variables estimation and weak-instrument inference in R.
 
-**Status:** GitHub package candidate; numerical validation and review are needed before public release.
-
 ## Installation
 
 ```r
