@@ -45,7 +45,7 @@ Set `CUE=TRUE` for the CUE estimator and associated Hansen J test statistic.
 The default covariance estimates are `vcov(lmY)` and `vcov(lmX)`. To use robust covariance matrices, pass expressions through `Vhety_str` and `Vhetx_str`. 
 For individual estimator results request for example `summary(result, method = "ts2sls")` to see those for TS2SLS alone.
 
-The `replication` folder contains the R-scripts and data files for the 
+The `replication` folder contains the R-scripts and data files for the replication of Marshall, J. (2019): “The anti-Democrat diploma: How high school education decreases support for the Democratic Party,” American Journal of Political Science, 63, 67–83", Table 2, as presented in Kasenally, Guan and Windmeijer (2026).
 
 
 ## Numerical method
