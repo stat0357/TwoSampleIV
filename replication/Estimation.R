@@ -15,6 +15,8 @@ if (length(missing) > 0) {
 invisible(lapply(packages[1:3], library, character.only = TRUE))
 
 # Install TwoSampleIV if needed
+# This needs installation of Rtools
+# Alternatively, copy tsiv.R in the R folder, and include it with source("tsiv.R")
 if (!requireNamespace("TwoSampleIV", quietly = TRUE)) {
   pak::pak("stat0357/TwoSampleIV")
 }
