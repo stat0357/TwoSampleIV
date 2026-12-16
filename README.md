@@ -40,9 +40,10 @@ library(TwoSampleIV)
 Default estimators are the two-sample two stage least squares (one-step) and two-step generalized minimum distance estimators. Default overidentification test statistic is Hansen J-test, and the Anderson-Rubin confidence set using an exact method is reported when there is a single endogenous variable.
 Set `CUE=TRUE` for the CUE estimator and associated Hansen J test statistic.
 
-`CLR=FALSE` by default. CLR confidence sets are available for one endogenous variable with at least two instruments. The default covariance specifications are homoskedastic OLS covariance matrices; they do not impose homogeneity across samples. Exactly identified specifications omit redundant two-step/CUE/overidentification output.
+`CLR=FALSE` by default. CLR confidence sets are available for one endogenous variable with at least two instruments. 
 
-The default covariance estimates are `vcov(lmY)` and `vcov(lmX)`. To use robust covariance matrices, pass expressions through `Vhety_str` and `Vhetx_str`. 
+The default covariance estimates are homoskedastic OLS covariance matrices `vcov(lmY)` and `vcov(lmX)`, they do not impose homogeneity across samples. To use robust covariance matrices, pass expressions through `Vhety_str` and `Vhetx_str`. Exactly identified specifications omit redundant two-step/CUE/overidentification output. 
+
 For individual estimator results request for example `summary(result, method = "ts2sls")` to see those for TS2SLS alone.
 
 The `replication` folder contains the R-scripts and data files for the replication of Marshall, J. (2019): “The anti-Democrat diploma: How high school education decreases support for the Democratic Party,” American Journal of Political Science, 63, 67–83", Table 2, as presented in Kasenally, Guan and Windmeijer (2026).
