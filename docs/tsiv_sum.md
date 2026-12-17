@@ -51,7 +51,7 @@ Vx <- diag(c(0.03, 0.02, 0.02))
 
 fit <- tsiv_sum(piy, Vy, Vy, pix, Vx, Vx,
                 exog = "", inst = c("z1", "z2"),
-                full = FALSE, CLR = FALSE,
+                full = TRUE, CLR = FALSE,
                 alpha_F = 0.05, alpha_CS = 0.05,
                 tau_F = 0.10)
 summary(fit)

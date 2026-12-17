@@ -1,6 +1,6 @@
 Package: TwoSampleIV
 Title: Two-Sample Instrumental Variables Estimation
-Version: 0.1.0
+Version: 1.0
 Authors@R: c(
     person("Frank", "Windmeijer",
            email = "frank.windmeijer@stats.ox.ac.uk",
